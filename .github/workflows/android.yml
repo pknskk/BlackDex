@@ -27,15 +27,14 @@ jobs:
           unzip -q cmdline-tools.zip -d "$ANDROID_HOME/cmdline-tools"
           mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-          java -version
-          sdkmanager --version
           yes | sdkmanager --licenses
+          sdkmanager --version
 
       - name: Install SDK 30, Build Tools and NDK
         run: |
           export ANDROID_HOME="$HOME/android-sdk"
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-          sdkmanager --install "platforms;android-30" "build-tools;30.0.3" "ndk;21.4.7075529" "cmake;3.10.2"
+          sdkmanager --install "platforms;android-30" "build-tools;30.0.3" "ndk;21.4.7075529"
 
       - name: Build BlackDex64 Debug
         run: |
